@@ -1,0 +1,62 @@
+'use strict';
+/* Minor improvements (A/B decks + 4 'L' promo cards). Transcribed from the mod's card images (cost/VP/prereq) and OCR (text).
+   cost: goods paid; vp: printed victory points (can be negative); pre: prerequisite descriptor; travel: pass to the left after play.
+   img: [sheet, index] in the mod sheet 074 (10x6). */
+(function (root) {
+  const M = [
+    { id: 'B010', i: 0, name: 'Caravan', cost: { wood: 3, food: 3 }, vp: 0, text: 'This card provides room for 1 person.' },
+    { id: 'B036', i: 1, name: 'Bottles', cost: {}, perPerson: { clay: 1, food: 1 }, vp: 4, text: 'For each person you have, you must pay an additional 1 clay and 1 food to play this card.' },
+    { id: 'A002', i: 2, name: 'Shifting Cultivation', cost: { food: 2 }, vp: 0, travel: true, text: 'Immediately plow 1 field.' },
+    { id: 'A005', i: 3, name: 'Clay Embankment', cost: { food: 1 }, vp: 0, travel: true, text: 'You immediately get 1 clay for every 2 clay you already have in your supply.' },
+    { id: 'A009', i: 4, name: 'Young Animal Market', cost: { sheep: 1 }, vp: 0, travel: true, text: 'You immediately get 1 cattle. (Effectively, you are exchanging 1 sheep for 1 cattle.)' },
+    { id: 'A012', i: 5, name: 'Drinking Trough', cost: { clay: 1 }, vp: 0, text: 'Each of your pastures (with or without a stable) can hold up to 2 more animals.' },
+    { id: 'A016', i: 6, name: 'Rammed Clay', cost: {}, vp: 0, text: 'When you play this card, you immediately get 1 clay. You can use clay instead of wood to build fences.' },
+    { id: 'A019', i: 7, name: 'Handplow', cost: { wood: 1 }, vp: 0, text: 'Add 5 to the current round and place 1 field tile on the corresponding round space. At the start of that round, you can plow the field.' },
+    { id: 'A024', i: 8, name: 'Threshing Board', cost: { wood: 1 }, vp: 1, pre: { occupations: 2 }, text: 'Each time you use the "Farmland" or "Cultivation" action space, you get an additional "Bake Bread" action.' },
+    { id: 'A026', i: 9, name: 'Sleeping Corner', cost: { wood: 1 }, vp: 1, pre: { grainFields: 2 }, text: 'You can use any "Wish for Children" action space even if it is occupied by one other player\'s person.' },
+    { id: 'A032', i: 10, name: 'Manger', cost: { wood: 2 }, vp: 0, text: 'During scoring, if your pastures cover at least 6/7/8/10 farmyard spaces, you get 1/2/3/4 bonus points.' },
+    { id: 'A033', i: 11, name: 'Big Country', cost: {}, vp: 0, pre: { allUsed: true }, text: 'For each complete round left to play, you immediately get 1 bonus point and 2 food.' },
+    { id: 'A038', i: 12, name: 'Wool Blankets', cost: {}, vp: 0, pre: { sheep: 5 }, text: 'During scoring, if you live in a wooden/clay/stone house by then, you get 3/2/0 bonus points.' },
+    { id: 'A044', i: 13, name: 'Pond Hut', cost: { wood: 1 }, vp: 1, pre: { occupationsExact: 2 }, text: 'Place 1 food on each of the next 3 round spaces. At the start of these rounds, you get the food.' },
+    { id: 'A050', i: 14, name: 'Milk Jug', cost: { clay: 1 }, vp: 0, text: 'Each time any player (including you) uses the "Cattle Market" accumulation space, you get 3 food, and each other player gets 1 food.' },
+    { id: 'A053', i: 15, name: 'Claypipe', cost: { clay: 1 }, vp: 0, text: 'In the returning home phase of each round, if you gained at least 7 building resources in the preceding work phase, you get 2 food.' },
+    { id: 'A055', i: 16, name: 'Junk Room', cost: { wood: 1, clay: 1 }, vp: 0, text: 'Each time after you build an improvement, including this one, you get 1 food.' },
+    { id: 'A056', i: 17, name: 'Basket', cost: { reed: 1 }, vp: 0, text: 'Immediately after each time you use a wood accumulation space, you can exchange 2 wood for 3 food. If you do, place those 2 wood on the accumulation space.' },
+    { id: 'A063', i: 18, name: 'Dutch Windmill', cost: { wood: 2, stone: 2 }, vp: 2, text: 'Each time you take a "Bake Bread" action in a round immediately following a harvest, you get 3 additional food.' },
+    { id: 'A067', i: 19, name: 'Corn Scoop', cost: { wood: 1 }, vp: 0, text: 'Each time you use the "Grain Seeds" action space, you get 1 additional grain.' },
+    { id: 'A069', i: 20, name: 'Large Greenhouse', cost: { wood: 2 }, vp: 0, pre: { occupations: 2 }, text: 'Add 4, 7, and 9 to the current round and place 1 vegetable on each corresponding round space. At the start of these rounds, you get the vegetable.' },
+    { id: 'A071', i: 21, name: 'Clearing Spade', cost: { wood: 1 }, vp: 0, text: 'At any time, you can move 1 crop from a planted field containing at least 2 crops to an empty field.' },
+    { id: 'A075', i: 22, name: 'Lumber Mill', cost: { stone: 2 }, vp: 2, pre: { occupationsMax: 3 }, text: 'Every improvement costs you 1 wood less.' },
+    { id: 'A078', i: 23, name: 'Canoe', cost: { wood: 2 }, vp: 1, pre: { occupations: 1 }, text: 'Each time you use the "Fishing" accumulation space, you get an additional 1 food and 1 reed.' },
+    { id: 'A080', i: 24, name: 'Stone Tongs', cost: { wood: 1 }, vp: 0, text: 'Each time you use a stone accumulation space, you get 1 additional stone.' },
+    { id: 'A083', i: 25, name: "Shepherd's Crook", cost: { wood: 1 }, vp: 0, text: 'Each time you fence a new pasture covering at least 4 farmyard spaces, you immediately get 2 sheep on this pasture.' },
+    { id: 'B002', i: 26, name: 'Mini Pasture', cost: { food: 2 }, vp: 0, travel: true, text: 'Immediately fence a farmyard space, without paying wood for the fences. (If you already have pastures, the new one must be adjacent to an existing one.)' },
+    { id: 'B008', i: 27, name: 'Market Stall', cost: { grain: 1 }, vp: 0, travel: true, text: 'You immediately get 1 vegetable. (Effectively, you are exchanging 1 grain for 1 vegetable.)' },
+    { id: 'B013', i: 28, name: "Carpenter's Parlor", cost: { wood: 1, stone: 1 }, vp: 0, text: 'Wooden rooms only cost you 2 wood and 2 reed each.' },
+    { id: 'B016', i: 29, name: 'Mining Hammer', cost: { wood: 1 }, vp: 0, text: 'When you play this card, you immediately get 1 food. Each time you renovate, you can also build a stable without paying wood.' },
+    { id: 'B019', i: 30, name: 'Moldboard Plow', cost: { wood: 2 }, vp: 0, pre: { occupations: 1 }, text: 'Place 2 field tiles on this card. Twice this game, when you use the "Farmland" action space, you can also plow 1 field from this card.' },
+    { id: 'B024', i: 31, name: 'Lasso', cost: { reed: 1 }, vp: 0, text: 'You can place exactly two people immediately after one another if at least one of them uses the "Sheep Market", "Pig Market", or "Cattle Market" accumulation space.' },
+    { id: 'B025', i: 32, name: 'Bread Paddle', cost: { wood: 1 }, vp: 0, text: 'When you play this card, you immediately get 1 food. For each occupation you play, you get an additional "Bake Bread" action.' },
+    { id: 'B033', i: 33, name: 'Mantelpiece', cost: { stone: 1 }, vp: -3, pre: { house: ['clay', 'stone'] }, text: 'When you play this card, you immediately get 1 bonus point for each complete round left to play. You may no longer renovate your house.' },
+    { id: 'B039', i: 34, name: 'Loom', cost: { wood: 2 }, vp: 1, pre: { occupations: 2 }, text: 'In the field phase of each harvest, if you have at least 1/4/7 sheep, you get 1/2/3 food. During scoring, you get 1 bonus point for every 3 sheep.' },
+    { id: 'B045', i: 35, name: 'Strawberry Patch', cost: { wood: 1 }, vp: 2, pre: { vegFields: 2 }, text: 'Place 1 food on each of the next 3 round spaces. At the start of these rounds, you get the food.' },
+    { id: 'B047', i: 36, name: 'Herring Pot', cost: { clay: 1 }, vp: 0, text: 'Each time you use the "Fishing" accumulation space, place 1 food on each of the next 3 round spaces. At the start of these rounds, you get the food.' },
+    { id: 'B050', i: 37, name: 'Butter Churn', cost: { wood: 1 }, vp: 1, pre: { occupationsMax: 3 }, text: 'In the field phase of each harvest, you get 1 food for every 3 sheep and 1 food for every 2 cattle you have.' },
+    { id: 'B056', i: 38, name: 'Brook', cost: {}, vp: 0, pre: { onSpace: 'fishing' }, text: 'Each time you use one of the four action spaces above the "Fishing" accumulation space, you get 1 additional food.' },
+    { id: 'B057', i: 39, name: 'Scullery', cost: { wood: 1, clay: 1 }, vp: 0, text: 'At the start of each round, if you live in a wooden house, you get 1 food.' },
+    { id: 'B061', i: 40, name: 'Three-Field Rotation', cost: {}, vp: 0, pre: { occupations: 3 }, text: 'At the start of the field phase of each harvest, if you have at least 1 grain field, 1 vegetable field, and 1 empty field, you get 3 food.' },
+    { id: 'B062', i: 41, name: 'Pitchfork', cost: { wood: 1 }, vp: 0, text: 'Each time you use the "Grain Seeds" action space, if the "Farmland" action space is occupied, you also get 3 food.' },
+    { id: 'B066', i: 42, name: 'Sack Cart', cost: { wood: 2 }, vp: 0, pre: { occupations: 2 }, text: 'Place 1 grain each on the remaining spaces for rounds 5, 8, 11, and 14. At the start of these rounds, you get the grain.' },
+    { id: 'B068', i: 43, name: 'Beanfield', cost: { food: 1 }, vp: 1, pre: { occupations: 2 }, text: 'This card is a field that can only grow vegetables.' },
+    { id: 'B074', i: 44, name: 'Thick Forest', cost: {}, vp: 0, pre: { clay: 5 }, text: 'Place 1 wood on each remaining even-numbered round space. At the start of these rounds, you get the wood.' },
+    { id: 'B077', i: 45, name: 'Loam Pit', cost: { food: 1 }, vp: 1, pre: { occupations: 3 }, text: 'Each time you use the "Day Laborer" action space, you also get 3 clay.' },
+    { id: 'B080', i: 46, name: 'Hard Porcelain', cost: { clay: 1 }, vp: 0, text: 'At any time, you can exchange 2/3/4 clay for 1/2/3 stone.' },
+    { id: 'B084', i: 47, name: 'Acorns Basket', cost: { reed: 1 }, vp: 0, pre: { occupations: 3 }, text: 'Place 1 wild boar on each of the next 2 round spaces. At the start of these rounds, you get the wild boar.' },
+    { id: 'L061', i: 48, name: 'Bagpipe', cost: {}, vp: 0, pre: { sheep: 1 }, text: 'At the start of each harvest, you get 1 food.' },
+    { id: 'L062', i: 49, name: 'Broch', cost: { stone: 1 }, vp: 1, bonusExchange: { res: 'stone', t: [2, 4, 6] }, text: 'Scoring: you can exchange 2/4/6 stone in your supply for 1/2/3 bonus points.' },
+    { id: 'L063', i: 50, name: 'Whisky Barrels', cost: { grain: 3 }, vp: 0, text: 'When you play this card in round 6/8/10/12 or earlier, you immediately get 5/3/2/1 bonus points.' },
+    { id: 'L064', i: 51, name: 'Highland Cattle', cost: {}, vp: 0, pre: { noAnimals: true }, text: 'When you play this card, you immediately get 1 cattle that you can keep on this card.' }
+  ];
+  const api = { MINOR_DATA: M };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AgricolaMinorData = api;
+})(typeof self !== 'undefined' ? self : this);

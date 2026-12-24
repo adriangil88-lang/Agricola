@@ -1,0 +1,14 @@
+{
+"patterns": [
+"^\\d+ (large|yellow|orange|red|brown|white|black|auburn|wood|clay|transparent|goods|wooden|36|23|16|8|10|3|2|1|game|supply|variant|“)",
+"parts\\.asmodee|lookout|buero@|www\\.|©|Realization|translation|Interestingly|agricultural development",
+"\\(see (also )?(page|pages)|appendix|page \\d|pages \\d|on page|rule book|rulebook",
+"^This is (how|the game board)|looks like|could look like",
+"Put the components of unused colors|goods tiles|transparent bags|suggestion|Side Job|variant tiles|blitz",
+"considered respectable|Experienced players|Unfortunately, having|score of 42|One of my better|I would consider",
+"Braggart|Loom|Joinery allows|example|Example|In this example|Tischlerei",
+"Fisiso|At1the|Plac\"G|geuuEsea|F ct ogr|W1 fimm|Fireplace or ga|StonO|Co paS|Whe wo ge|thetaiin|Evnery|1 stone less|1ace|1ye,m|/2 u y",
+"Components in the same area|goal is to gather|first impression|double page|These two pages|farmyard board could|rewarded|You can develop|The cards are what|Experienced",
+"We will explain the rules|constitute your supply|appropriate game board extension|square symbol|not supposed to be using|At in you having|Place them somewhere|in the base game|rough idea|worth 35 points|Job” tile|Wooden components|60 cards|This is the game board|do not need to separate|players noted on the game board|You will not need the game board|one copy of each different major|First place the 10 major|There are no minor improvements specific|enough cards for up to 6|this expansion includes 4 minor|Currently, in a 6-player|Add the 48 occupations|Young Artist|If you like, you can only use|extension|Fisiso|B039|B008|A024|Stall at|ifscoring|BoardThis|Occu prerequisite|minor improcorner|1/4/7 hand|any ?you|\\[1\\+\\]|At one any costs time|At1|When you play this card, you immediately get your choice|2/3/4/5/7/9|Redevelopment” action space also"
+]
+}

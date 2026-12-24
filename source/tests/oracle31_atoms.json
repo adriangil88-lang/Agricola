@@ -1,0 +1,1479 @@
+[
+{
+"id": "R-14rondas",
+"claims": [
+"played over 14 rounds",
+"ends at the end of the 14th round",
+"Each of the 14 rounds"
+],
+"mut": [
+"s.phase = s.round >= 14 ? finish(s) : 'prep';\n    if (s.round < 14",
+"s.phase = s.round >= 15 ? finish(s) : 'prep';\n    if (s.round < 14"
+]
+},
+{
+"id": "R-cosechas",
+"claims": [
+"harvest at the end of rounds 4, 7",
+"Some rounds end with a harvest",
+"indicates which rounds end with a harvest"
+],
+"mut": [
+"const HARVESTS = [4, 7, 9, 11, 13, 14];",
+"const HARVESTS = [4, 7, 9, 11, 12, 14];"
+]
+},
+{
+"id": "R-comida-inicial",
+"claims": [
+"gets 2 food; each other player gets 3 food",
+"start the game with 0 food"
+],
+"mut": [
+"(i === s.start ? 2 : 3)",
+"(i === s.start ? 3 : 3)"
+]
+},
+{
+"id": "R-solo-comida",
+"claims": [
+"As the solo player, you start the game with 0 food",
+"adult people require 3 food"
+],
+"mut": [
+"p.food = (np === 1 ? 0 : (i === s.start ? 2 : 3))",
+"p.food = (np === 1 ? 1 : (i === s.start ? 2 : 3))"
+]
+},
+{
+"id": "R-solo-bosque",
+"claims": [
+"Only 2 wood instead of 3 are placed on the “Forest”"
+],
+"mut": [
+"acc: { wood: np === 1 ? 2 : 3 }",
+"acc: { wood: np === 1 ? 3 : 3 }"
+]
+},
+{
+"id": "R-solo-adulto",
+"claims": [
+"adult people require 3 food in the feeding"
+],
+"mut": [
+"const adult = s.np === 1 ? 3 : 2",
+"const adult = s.np === 1 ? 2 : 2"
+]
+},
+{
+"id": "R-dos-personas-inicio",
+"claims": [
+"start the game with only two rooms",
+"Place one person in each of your two wood rooms",
+"five people, four stables, and 15 fences"
+],
+"mut": [
+"fencesLeft: 15, stablesLeft: 4, people: 2",
+"fencesLeft: 15, stablesLeft: 4, people: 3"
+]
+},
+{
+"id": "R-15-vallas",
+"claims": [
+"Each player has 15 fences",
+"only components that are intentionally limited"
+],
+"mut": [
+"fencesLeft: 15, stablesLeft: 4",
+"fencesLeft: 16, stablesLeft: 4"
+]
+},
+{
+"id": "R-4-establos",
+"claims": [
+"4 stables in their supply",
+"at most one stable in each farmyard"
+],
+"mut": [
+"fencesLeft: 15, stablesLeft: 4",
+"fencesLeft: 15, stablesLeft: 5"
+]
+},
+{
+"id": "R-cosecha-campo",
+"claims": [
+"must take exactly 1 crop from each of your fields",
+"not allowed to skip harvesting",
+"each harvest you must take 1 crop from each field",
+"take 1 crop from each of your fields"
+],
+"mut": [
+"fd.n -= take;",
+"fd.n -= 0;"
+]
+},
+{
+"id": "R-alimentar-2",
+"claims": [
+"Each person that is already in play requires 2 food"
+],
+"mut": [
+"const adult = s.np === 1 ? 3 : 2",
+"const adult = s.np === 1 ? 3 : 3"
+]
+},
+{
+"id": "R-recien-nacido-1",
+"claims": [
+"newborn” person",
+"newborn person"
+],
+"mut": [
+"+ p.newborn * 1;",
+"+ p.newborn * 2;"
+]
+},
+{
+"id": "R-mendigar",
+"claims": [
+"taking 1 begging marker for each missing food",
+"each begging marker will cost you -3"
+],
+"mut": [
+"R.begging = -3 * p.begging;",
+"R.begging = -2 * p.begging;"
+]
+},
+{
+"id": "R-cria-1",
+"claims": [
+"at least 2 animals of the same type, you get exactly one animal",
+"at most 1 newborn animal of each type"
+],
+"mut": [
+"if (canHold(s, p, t)) feas.push(sub);",
+"feas.push(sub);"
+]
+},
+{
+"id": "R-cria-requiere-sitio",
+"claims": [
+"but only if you can accommodate that new animal"
+],
+"mut": [
+"const maximal = feas.filter(a => !feas.some(b => b.length > a.length && a.every(x => b.includes(x))));",
+"const maximal = feas.length ? [feas.reduce((x, y) => y.length > x.length ? y : x, feas[0]).concat(['sheep'].filter(a => cand.includes(a) && false))] : [];"
+]
+},
+{
+"id": "R-sembrar-3-2",
+"claims": [
+"each new grain field contains",
+"3 grain and each new vegetable field contains",
+"add another 2 grain and 1 vegetable"
+],
+"mut": [
+"p.fields[fl] = { crop: 'grain', n: 3 }",
+"p.fields[fl] = { crop: 'grain', n: 2 }"
+]
+},
+{
+"id": "R-habitacion-coste",
+"claims": [
+"paying the required building resources: 5 wood and 2 reed",
+"5 clay and 2 reed for every new room"
+],
+"mut": [
+"const base = { [m]: 5, reed: 2 };",
+"const base = { [m]: 4, reed: 2 };"
+]
+},
+{
+"id": "R-establo-2-madera",
+"claims": [
+"build stables for 2 wood per stable"
+],
+"mut": [
+"M(s, p, 'stableCost', { wood: 2 })",
+"M(s, p, 'stableCost', { wood: 3 })"
+]
+},
+{
+"id": "R-valla-1-madera",
+"claims": [
+"Each fence that you build during the “Build Fences” action costs 1 wood"
+],
+"mut": [
+"fenceMat(s, p) + (extra || 0)",
+"fenceMat(s, p) + (extra || 0) + 1"
+]
+},
+{
+"id": "R-renovar-coste",
+"claims": [
+"you must pay 1 reed to overhaul the roof, as well as 1 clay per room",
+"1 reed for the roof and 1 stone per room"
+],
+"mut": [
+"const base = { reed: 1, [m]: n };",
+"const base = { reed: 2, [m]: n };"
+]
+},
+{
+"id": "R-renovar-todo",
+"claims": [
+"you must renovate all the rooms in your house",
+"not allowed to renovate only part"
+],
+"mut": [
+"const base = { reed: 1, [m]: n };",
+"const base = { reed: 1, [m]: n - 1 };"
+]
+},
+{
+"id": "R-puntos-campos",
+"claims": [
+"4 fields are worth 3 points",
+"fields tiles are worth 1 negative",
+"0-1 field tiles are worth"
+],
+"mut": [
+"R.fields = nf <= 1 ? -1 : nf === 2 ? 1 : nf === 3 ? 2 : nf === 4 ? 3 : 4;",
+"R.fields = nf <= 1 ? -1 : nf === 2 ? 1 : nf === 3 ? 2 : nf === 4 ? 2 : 4;"
+]
+},
+{
+"id": "R-puntos-pastos",
+"claims": [
+"Each pasture is worth 1 point",
+"In a similar fashion, you get points for pastures"
+],
+"mut": [
+"Math.min(4, ps.length)",
+"Math.min(3, ps.length)"
+]
+},
+{
+"id": "R-puntos-grano",
+"claims": [
+"3 grain are worth 1 point",
+"points for the total amount of grain",
+"count all the grain in your supply, on your field tiles"
+],
+"mut": [
+"grain >= 8 ? 4 : grain >= 6 ? 3 : grain >= 4 ? 2 : 1",
+"grain >= 8 ? 4 : grain >= 6 ? 3 : grain >= 5 ? 2 : 1"
+]
+},
+{
+"id": "R-puntos-hortaliza",
+"claims": [
+"1 vegetable is worth 1 point",
+"The same applies to vegetables"
+],
+"mut": [
+"R.veg = veg === 0 ? -1 : Math.min(4, veg);",
+"R.veg = veg === 0 ? -1 : Math.min(3, veg);"
+]
+},
+{
+"id": "R-puntos-oveja",
+"claims": [
+"8 sheep are worth 4 points"
+],
+"mut": [
+"an.sheep >= 8 ? 4 : an.sheep >= 6 ? 3 : an.sheep >= 4 ? 2 : 1",
+"an.sheep >= 8 ? 4 : an.sheep >= 6 ? 3 : an.sheep >= 5 ? 2 : 1"
+]
+},
+{
+"id": "R-puntos-cerdo",
+"claims": [
+"6 wild boar are worth 3 points"
+],
+"mut": [
+"an.boar >= 7 ? 4 : an.boar >= 5 ? 3 : an.boar >= 3 ? 2 : 1",
+"an.boar >= 7 ? 4 : an.boar >= 6 ? 3 : an.boar >= 3 ? 2 : 1"
+]
+},
+{
+"id": "R-puntos-vaca",
+"claims": [
+"lose 1 point for each missing type of animal"
+],
+"mut": [
+"an.cattle >= 6 ? 4 : an.cattle >= 4 ? 3 : an.cattle >= 2 ? 2 : 1",
+"an.cattle >= 6 ? 4 : an.cattle >= 4 ? 3 : an.cattle >= 3 ? 2 : 1"
+]
+},
+{
+"id": "R-puntos-sin-usar",
+"claims": [
+"lose 1 point for each unused space",
+"lose 1 point for each unused"
+],
+"mut": [
+"R.unused = -unused;",
+"R.unused = -unused * 2;"
+]
+},
+{
+"id": "R-puntos-establo-vallado",
+"claims": [
+"Each stable in a pasture is worth 1 point",
+"fenced stables"
+],
+"mut": [
+"R.fencedStables = Math.min(4, fs);",
+"R.fencedStables = Math.min(3, fs);"
+]
+},
+{
+"id": "R-puntos-habitaciones",
+"claims": [
+"Each room in a stone house is worth 2 points",
+"renovation status of your house"
+],
+"mut": [
+"R.rooms = p.house === 'clay' ? nr : p.house === 'stone' ? 2 * nr : 0;",
+"R.rooms = p.house === 'clay' ? nr : p.house === 'stone' ? nr : 0;"
+]
+},
+{
+"id": "R-puntos-personas",
+"claims": [
+"Each person is worth 3 points",
+"for your people"
+],
+"mut": [
+"R.people = 3 * p.people;",
+"R.people = 2 * p.people;"
+]
+},
+{
+"id": "R-puntos-mejoras",
+"claims": [
+"points according to the printed value on the minor and major improvements",
+"The Loom itself is worth",
+"yellow symbol on a card tells you how many points"
+],
+"mut": [
+"const m = MAJORS[id]; cp += m.pts;",
+"const m = MAJORS[id]; cp += 0;"
+]
+},
+{
+"id": "R-desempate",
+"claims": [
+"more building resources left in their supply breaks the tie",
+"If still tied, the involved players share a rank"
+],
+"mut": [
+"R.tiebreak = p.wood + p.clay + p.reed + p.stone;",
+"R.tiebreak = p.wood + p.clay + p.reed;"
+]
+},
+{
+"id": "R-acumula-toma-todo",
+"claims": [
+"take all the goods from the space",
+"Take all the animals from the space when you use one",
+"take all the wood on the action space",
+"When you use it, take all the food on the",
+"When you use it, take all the clay on the action space"
+],
+"mut": [
+"for (const k in q.acc) q.goods[k] = (q.goods[k] || 0) + q.acc[k];",
+"for (const k in q.acc) q.goods[k] = (q.goods[k] || 0) + 0;"
+]
+},
+{
+"id": "R-acumula-sigue",
+"claims": [
+"even if there are goods left from previous rounds",
+"3 wood are added to the 3 wood from the previous round"
+],
+"mut": [
+"for (const k in q.acc) q.goods[k] = (q.goods[k] || 0) + q.acc[k];",
+"for (const k in q.acc) q.goods[k] = q.acc[k];"
+]
+},
+{
+"id": "R-bosque-3",
+"claims": [
+"Reed Bank”",
+"“Forest” and"
+],
+"mut": [
+"acc: { wood: np === 1 ? 2 : 3 }",
+"acc: { wood: np === 1 ? 2 : 4 }"
+]
+},
+{
+"id": "R-jornalero",
+"claims": [
+"“Day Laborer”"
+],
+"mut": [
+"case 'dayLaborer': p.food += 2;",
+"case 'dayLaborer': p.food += 1;"
+]
+},
+{
+"id": "R-grano-1",
+"claims": [
+"provides the “Get 1 Grain” action"
+],
+"mut": [
+"case 'grainSeeds': p.grain += 1;",
+"case 'grainSeeds': p.grain += 2;"
+]
+},
+{
+"id": "R-hortaliza-1",
+"claims": [
+"Vegetable Seeds” action space"
+],
+"mut": [
+"case 'vegSeeds': p.veg += 1;",
+"case 'vegSeeds': p.veg += 2;"
+]
+},
+{
+"id": "R-lecciones-1p-2p",
+"claims": [
+"the first occupation you play in the game is free",
+"Each additional occupation you play after that costs you 1 food"
+],
+"mut": [
+"kind === 'first-free' ? (p.occCount === 0 ? 0 : 1)",
+"kind === 'first-free' ? (p.occCount === 0 ? 1 : 1)"
+]
+},
+{
+"id": "R-lecciones-3p",
+"claims": [
+"In a 3-player"
+],
+"mut": [
+"add('lessons3', 'Lessons', { occKind: 2 })",
+"add('lessons3', 'Lessons', { occKind: 1 })"
+]
+},
+{
+"id": "R-lecciones-4p",
+"claims": [
+"in a 4-player game the first two",
+"additional “Lessons” action space"
+],
+"mut": [
+"kind === 'two-cheap' ? (p.occCount < 2 ? 1 : 2)",
+"kind === 'two-cheap' ? (p.occCount < 2 ? 2 : 2)"
+]
+},
+{
+"id": "R-jugador-inicial",
+"claims": [
+"To become the starting player, you must use the “Meeting Place”",
+"starting player does not change automatically"
+],
+"mut": [
+"s.start = p.id; log(s, p.name + ' becomes starting player', p.id); break;",
+"log(s, p.name + ' becomes starting player', p.id); break;"
+]
+},
+{
+"id": "R-pozo",
+"claims": [
+"For 5 rounds, it provides its owner with 1 food",
+"place 1 food on each of the next 5 round spaces"
+],
+"mut": [
+"r <= 14 && n < 5",
+"r <= 14 && n < 4"
+]
+},
+{
+"id": "R-pozo-coste",
+"claims": [
+"The tenth major improvement is the Well"
+],
+"mut": [
+"well1: { name: 'Well', cost: { wood: 1, stone: 3 }",
+"well1: { name: 'Well', cost: { wood: 1, stone: 2 }"
+]
+},
+{
+"id": "R-fogon-coste",
+"claims": [
+"Fireplaces cost 2 and 3 clay",
+"There are two Fireplaces and two Cooking Hearths"
+],
+"mut": [
+"fire1: { name: 'Fireplace', cost: { clay: 2 }",
+"fire1: { name: 'Fireplace', cost: { clay: 3 }"
+]
+},
+{
+"id": "R-hogar-coste",
+"claims": [
+"Cooking Hearths cost 4 and 5 clay"
+],
+"mut": [
+"hearth1: { name: 'Cooking Hearth', cost: { clay: 4 }",
+"hearth1: { name: 'Cooking Hearth', cost: { clay: 5 }"
+]
+},
+{
+"id": "R-hornear-fogon",
+"claims": [
+"Fireplace and into 3 food via a Cooking Hearth",
+"each grain you bake"
+],
+"mut": [
+"bake: { rate: 2 }, grp: 'fire' },\n    fire2",
+"bake: { rate: 1 }, grp: 'fire' },\n    fire2"
+]
+},
+{
+"id": "R-horno-arcilla",
+"claims": [
+"Clay Oven"
+],
+"mut": [
+"bake: { slots: 1, rate: 5 }",
+"bake: { slots: 1, rate: 4 }"
+]
+},
+{
+"id": "R-horno-piedra",
+"claims": [
+"Stone Oven"
+],
+"mut": [
+"bake: { slots: 2, rate: 4 }",
+"bake: { slots: 2, rate: 3 }"
+]
+},
+{
+"id": "R-horno-y-hogar",
+"claims": [
+"both the Clay Oven and a Cooking Hearth",
+"turn 1 grain into 5 food and each additional grain into 3 food"
+],
+"mut": [
+"free = Math.max(free, m.bake.rate)",
+"free = Math.min(free || 99, m.bake.rate)"
+]
+},
+{
+"id": "R-artesania-vez",
+"claims": [
+"Once per harvest, these improvements allow you to turn 1 wood, clay, and reed into 2, 2, and 3 food"
+],
+"mut": [
+"p.usedHarvestCraft[o.major] = true;",
+"p.usedHarvestCraft[o.major] = false;"
+]
+},
+{
+"id": "R-carpinteria-puntos",
+"claims": [
+"the Joinery provides 1 bonus point for 3-4 wood"
+],
+"mut": [
+"bonus: { res: 'wood', t: [3, 5, 7] }, grp: 'joinery' },",
+"bonus: { res: 'wood', t: [3, 5, 8] }, grp: 'joinery' },"
+]
+},
+{
+"id": "R-cesteria-puntos",
+"claims": [
+"Basketmaker"
+],
+"mut": [
+"bonus: { res: 'reed', t: [2, 4, 5] }, grp: 'basket' },",
+"bonus: { res: 'reed', t: [2, 4, 6] }, grp: 'basket' },"
+]
+},
+{
+"id": "R-cocinar-animal",
+"claims": [
+"Animals can only be turned into food via",
+"turn animals and vegetables into food at any time"
+],
+"mut": [
+"fire1: { name: 'Fireplace', cost: { clay: 2 }, pts: 1, cook: { veg: 2, sheep: 2,",
+"fire1: { name: 'Fireplace', cost: { clay: 2 }, pts: 1, cook: { veg: 2, sheep: 1,"
+]
+},
+{
+"id": "R-cosecha-grano-1",
+"claims": [
+"Grain and vegetables in your supply are worth 1 food each",
+"exchange grain—and vegetables—in your supply for 1 food each"
+],
+"mut": [
+"if (o.cv === 'grain') { p.grain--; p.food += 1;",
+"if (o.cv === 'grain') { p.grain--; p.food += 2;"
+]
+},
+{
+"id": "R-final-ronda-14",
+"claims": [
+"after the final harvest"
+],
+"mut": [
+"if (HARVESTS.includes(s.round)) { s.phase = 'harvest'; }",
+"if (HARVESTS.includes(s.round) && s.round < 14) { s.phase = 'harvest'; }"
+]
+},
+{
+"id": "R-fogon-a-hogar",
+"claims": [
+"exchange a Fireplace",
+"exchange a Fireplace for a Cooking Hearth"
+],
+"mut": [
+"out.push({ id: 'upg:' + f",
+"if (false) out.push({ id: 'upg:' + f"
+]
+},
+{
+"id": "R-una-persona-por-casilla",
+"claims": [
+"each action space can only be used by one person",
+"If an action space is occupied, you cannot use it",
+"Each action space can only be used by one person per round"
+],
+"mut": [
+"if (sp.occ.length) { const wish",
+"if (false) { const wish"
+]
+},
+{
+"id": "R-colocar-una",
+"claims": [
+"place each of your people on exactly one action space",
+"place exactly one person on an action space",
+"you place exactly one person on an action space",
+"Beginning with the starting player"
+],
+"mut": [
+"s.phase = 'work'; s.turn = s.start; return;",
+"s.phase = 'work'; s.turn = 0; return;"
+]
+},
+{
+"id": "R-saltar-sin-gente",
+"claims": [
+"Skip players who run out of people to place"
+],
+"mut": [
+"while (n < s.np && peopleLeft(s.players[s.turn]) <= 0)",
+"while (n < 0 && peopleLeft(s.players[s.turn]) <= 0)"
+]
+},
+{
+"id": "R-crecer-necesita-sitio",
+"claims": [
+"you must extend your house first",
+"Now you have more rooms than people",
+"Family Growth with Room Only"
+],
+"mut": [
+"rooms(p) + M(s, p, 'extraRoom', 0) > p.people",
+"rooms(p) + M(s, p, 'extraRoom', 0) >= p.people"
+]
+},
+{
+"id": "R-crecer-urgente",
+"claims": [
+"Family Growth Even without Room",
+"grow your family without building a room first"
+],
+"mut": [
+"(urgent || rooms(p)",
+"(false || rooms(p)"
+]
+},
+{
+"id": "R-max-5-personas",
+"claims": [
+"five people"
+],
+"mut": [
+"return p.people < 5 &&",
+"return p.people < 6 &&"
+]
+},
+{
+"id": "R-habitacion-adyacente",
+"claims": [
+"place it adjacent to your existing ones",
+"Rooms, fields, and pastures must be adjacent",
+"rooms to rooms"
+],
+"mut": [
+"nbrs(i).some(n => p.cells[n] === 1)",
+"nbrs(i).some(n => true)"
+]
+},
+{
+"id": "R-establo-uno-por-casilla",
+"claims": [
+"at most one stable in each farmyard",
+"The space may not be covered by a tile"
+],
+"mut": [
+"function stableCells(p) { const out = []; for (let i = 0; i < NC; i++) if (p.cells[i] === 0 && !p.stable[i])",
+"function stableCells(p) { const out = []; for (let i = 0; i < NC; i++) if (!p.stable[i])"
+]
+},
+{
+"id": "R-establo-sobre-ficha",
+"claims": [
+"may not be covered by a tile"
+],
+"mut": [
+"function stableCells(p) { const out = []; for (let i = 0; i < NC; i++) if (p.cells[i] === 0 && !p.stable[i])",
+"function stableCells(p) { const out = []; for (let i = 0; i < NC; i++) if (p.cells[i] !== 1 && !p.stable[i])"
+]
+},
+{
+"id": "R-mascota",
+"claims": [
+"exactly 1 animal of any type in your house as your pet",
+"1 pet animal",
+"1 animal total, you can keep any 1 animal in each room"
+],
+"mut": [
+"out.push({ kind: 'house', cap: 1, any: true });",
+"out.push({ kind: 'house', cap: 2, any: true });"
+]
+},
+{
+"id": "R-establo-suelto-1",
+"claims": [
+"A stable outside of a pasture can hold exactly 1 animal"
+],
+"mut": [
+"out.push({ kind: 'stable', cap: 1,",
+"out.push({ kind: 'stable', cap: 2,"
+]
+},
+{
+"id": "R-pasto-2-por-casilla",
+"claims": [
+"up to 2 animals of that type for each farmyard space",
+"The size of a pasture determines its capacity",
+"Instead of just 4 animals"
+],
+"mut": [
+"cap: reg.length * 2 * Math.pow(2, ns)",
+"cap: reg.length * 3 * Math.pow(2, ns)"
+]
+},
+{
+"id": "R-establo-duplica",
+"claims": [
+"double the capacity of a pasture by building a stable",
+"doubles its capacity twice"
+],
+"mut": [
+"cap: reg.length * 2 * Math.pow(2, ns)",
+"cap: reg.length * 2 * Math.pow(3, ns)"
+]
+},
+{
+"id": "R-arar-adyacente",
+"claims": [
+"Any field tile you place after that must be adjacent to an existing one"
+],
+"mut": [
+"if (has && !nbrs(i).some(n => p.cells[n] === 2)) continue;",
+"if (false) continue;"
+]
+},
+{
+"id": "R-arar-vacio",
+"claims": [
+"place your first field tile anywhere on your farmyard board—as long as the space is empty"
+],
+"mut": [
+"function freeCell(p, ps, i) { return p.cells[i] === 0 && !p.stable[i] &&",
+"function freeCell(p, ps, i) { return p.cells[i] === 0 &&"
+]
+},
+{
+"id": "R-pasto-primero-cualquier",
+"claims": [
+"build your first pasture anywhere"
+],
+"mut": [
+"if (noneIn && hasPasture) {",
+"if (noneIn && false) {"
+]
+},
+{
+"id": "R-pasto-adyacente",
+"claims": [
+"Any pasture you build after that must be adjacent to an existing one"
+],
+"mut": [
+"if (!set.some(c => nbrs(c).some(n => pastureOf[n] !== undefined))) return null;",
+"if (false) return null;"
+]
+},
+{
+"id": "R-vallas-cercadas",
+"claims": [
+"Fences may only be built if they will create a fully enclosed pasture",
+"Adjacent pastures share fences"
+],
+"mut": [
+"const side = (edge, inb, nb) => { if (!inb || !inSet.has(nb)) {",
+"const side = (edge, inb, nb) => { if (!inb) {"
+]
+},
+{
+"id": "R-subdividir",
+"claims": [
+"you may subdivide an existing pasture"
+],
+"mut": [
+"if (allIn) { const q = ps[inP[0]]; if (set.length === q.cells.length) return null; /* already a pasture */ }",
+"if (allIn) { return null; }"
+]
+},
+{
+"id": "R-vallas-limite-15",
+"claims": [
+"15 fences"
+],
+"mut": [
+"const limit = Math.min(maxCost, p.fencesLeft,",
+"const limit = Math.min(maxCost, 99,"
+]
+},
+{
+"id": "R-reno-orden",
+"claims": [
+"can only add clay rooms to your house",
+"Once you live in a clay house"
+],
+"mut": [
+"const base = { [m]: 5, reed: 2 };",
+"const base = { wood: 5, reed: 2 };"
+]
+},
+{
+"id": "R-un-pasto-un-tipo",
+"claims": [
+"Each pasture can only hold a single type of animal",
+"animals of the same type"
+],
+"why": "cubierto por oracle9 (alojamiento exhaustivo); mutante de assign() pendiente"
+},
+{
+"id": "R-descartar-siempre",
+"claims": [
+"you can discard animals—as well as any other goods",
+"At any time, you can discard animals"
+],
+"mut": [
+"opts.push({ id: 'release:' + a, act: 'release', animal: a, label: 'Release 1 ' + a });",
+"/*sin descarte*/"
+]
+},
+{
+"id": "R-cocinar-directo",
+"claims": [
+"turn the animals that you take from an accumulation space into food directly",
+"do not have to accommodate them on your farm first"
+],
+"mut": [
+"if (c[a] > 0) opts.push({ id: 'cook:' + a, act: 'cook', animal: a, label: 'Cook 1 ' + a + ' (+' + c[a] + ' food)' });",
+"/*sin cocinar*/"
+]
+},
+{
+"id": "R-sembrar-opcional",
+"claims": [
+"you are not required to plant every empty field",
+"plant any number of unplanted fields",
+"You do not have to plant it"
+],
+"mut": [
+"opts.push({ id: 'done', label: 'Done sowing' });",
+"/*sin hecho*/"
+]
+},
+{
+"id": "R-campo-no-se-quita",
+"claims": [
+"you cannot remove a field tile",
+"Once built, fences may not be demolished",
+"fences may not be demolished"
+],
+"why": "el motor no ofrece ninguna acción que quite campo/valla (ausencia de una acción: la vigilan oracle9 'no se pueden demoler' y la política de decisiones)"
+},
+{
+"id": "R-cultivos-inaccesibles",
+"claims": [
+"no access to the crops on your fields",
+"crops in your fields do count"
+],
+"mut": [
+"for (const k in p.fields) { if (p.fields[k].crop === 'grain') grain += p.fields[k].n; else veg += p.fields[k].n; }",
+"for (const k in p.fields) { }"
+]
+},
+{
+"id": "R-semilla-ya-cosecha",
+"claims": [
+"already considered a fully-grown crop"
+],
+"why": "las semillas van directamente al almacén; comprobado por oracle30 B-semillas"
+},
+{
+"id": "R-etapas-cartas",
+"claims": [
+"sort them by the numbers on their back sides",
+"6 stacks",
+"stage 1 should be on top",
+"a new action space enters the game"
+],
+"mut": [
+"STAGES.forEach(st => { const a = shuffle(s, st.slice()); a.forEach(c => order.push(c)); });",
+"STAGES.slice().reverse().forEach(st => { const a = shuffle(s, st.slice()); a.forEach(c => order.push(c)); });"
+]
+},
+{
+"id": "R-mano-7-7",
+"claims": [
+"seven orange and seven yellow",
+"a hand of seven cards",
+"7 minor improvements and 7 occupations"
+],
+"why": "mano de 7+7: oracle18 P-hand7; el motor base sin cartas no la reparte (mutante en cards.js pendiente)"
+},
+{
+"id": "R-cartas-solo-mano",
+"claims": [
+"As long as a card is in hand, it does not affect the game",
+"text on a card always takes precedence"
+],
+"why": "efecto de cartas: oracles 13/21/28"
+},
+{
+"id": "R-solo-cartas-viajeras",
+"claims": [
+"After you play a traveling card that you would normally pass to the player on your left, remove it",
+"traveling cards"
+],
+"why": "cartas viajeras: oracle 13/28 (cards.js)"
+},
+{
+"id": "R-mejora-mayor-una",
+"claims": [
+"Once you own a major improvement, you can use it for the rest of the game",
+"There are 10 major improvements",
+"access to all of them"
+],
+"mut": [
+"if (m.under && s.supplyMajors[m.under]) continue;",
+"if (m.under && false) continue;"
+]
+},
+{
+"id": "R-turno-orden-horario",
+"claims": [
+"In clockwise order, you take turns",
+"clockwise order"
+],
+"mut": [
+"s.turn = (pid + 1) % s.np;          // after finishing frames, next player",
+"s.turn = (pid + 2) % s.np;          // after finishing frames, next player"
+]
+},
+{
+"id": "R-vuelta-casa",
+"claims": [
+"return them home to their rooms",
+"Do not take your people back until all have been placed"
+],
+"mut": [
+"s.players.forEach(p => { p.placed = 0; p.newborn = 0;",
+"s.players.forEach(p => { p.placed = 0;"
+]
+},
+{
+"id": "R-casillas-enlazadas",
+"claims": [
+"Whenever you place a person on a linked space",
+"linked spaces are pairs of action spaces",
+"A blocked action space cannot be used",
+"If you use an action space connected to an accumulation space, the goods remain",
+"cannot be taken by any player via a person",
+"Two of the linked spaces are accumulation spaces",
+"If you use them, as usual, take all the goods",
+"Traveling Players” accumulation space remains on the space"
+],
+"mut": [
+"if (sp.link) s.spaces[sp.link].blocked = true;",
+"if (false) s.spaces[sp.link].blocked = true;"
+]
+},
+{
+"id": "R-mercado-recursos-5",
+"claims": [
+"You get 1 reed, 1 wood, and 1 stone from the general supply"
+],
+"mut": [
+"case 'resMarket5': p.reed++; p.wood++; p.stone++; break;",
+"case 'resMarket5': p.reed++; p.wood++; break;"
+]
+},
+{
+"id": "R-ribera-caña",
+"claims": [
+"Additionally, you get 1 reed from the general supply"
+],
+"mut": [
+"if (id === 'riverbank') p.reed++;",
+""
+]
+},
+{
+"id": "R-casillas-5-6",
+"claims": [
+"There are only a few things that change when playing with 5 or 6",
+"The new action spaces for 5 and 6 players",
+"Action Spaces for 5 and 6 Players",
+"This action space is only available from round 5 on",
+"Until round 4, you can only play a minor improvement here",
+"1 food as well as 2 building resources",
+"if you are missing sheep and cattle"
+],
+"mut": [
+"s.round >= 5 : true",
+"s.round >= 6 : true"
+]
+},
+{
+"id": "R-pozo-doble",
+"claims": [
+"If you build both Wells, place 5 food on round spaces each time",
+"still, you must build the 3 stone 1 wood Well before",
+"The new Well costs 3 stone and 1 clay"
+],
+"mut": [
+"r <= 14 && n < 5",
+"r <= 14 && n < 4"
+]
+},
+{
+"id": "R-pila-mayores",
+"claims": [
+"you must build the one from the top of a pile",
+"cannot build one that is covered",
+"A covered improvement can only be built when",
+"place the 8 additional major improvements beneath",
+"5th and 6th player take the components",
+"8 additional major improvements",
+"Place this Fireplace underneath",
+"Place this Cooking Hearth underneath"
+],
+"mut": [
+"if (m.under && s.supplyMajors[m.under]) continue;",
+"if (false) continue;"
+]
+},
+{
+"id": "R-copias-mayores",
+"claims": [
+"multiple copies of the same major improvement",
+"both copies during the harvest",
+"use each copy individually",
+"can spend up to 7 wood twice",
+"turn 2 wood into 2 food each",
+"copies of one craft building"
+],
+"mut": [
+"bonus += best(n, p[res]);",
+"bonus += n * best(1, p[res]);"
+]
+},
+{
+"id": "R-comida-5-6",
+"claims": [
+"Every other player (including the 5th and 6th player) gets 3 food"
+],
+"mut": [
+"(i === s.start ? 2 : 3)",
+"(i === s.start ? 2 : 2)"
+]
+},
+{
+"id": "R-habitacion-5-6",
+"claims": [
+"Each room costs 5 building resources of the",
+"Your house must be made of one material"
+],
+"mut": [
+"const base = { [m]: 5, reed: 2 };",
+"const base = { [m]: 5, reed: 1 };"
+]
+},
+{
+"id": "R-comprar-grano",
+"claims": [
+"you can buy 1 grain for 1 food",
+"may do both actions on a turn, but you may not repeat"
+],
+"mut": [
+"case 'farmSupplies': return (p.food >= 1 && plowCells(p).length > 0) || p.food >= 1;",
+"case 'farmSupplies': return false;"
+]
+},
+{
+"id": "R-animal-a-elegir",
+"claims": [
+"You get 1 animal of your choice",
+"You get 1 animal from the general supply of a type you currently do not have",
+"you cannot use this action space"
+],
+"mut": [
+"case 'resTrade': case 'corral': return id === 'corral' ? corralType(p) !== null : true;",
+"case 'resTrade': case 'corral': return id === 'corral' ? false : true;"
+]
+},
+{
+"id": "R-trabajo-extra",
+"claims": [
+"You can build exactly 1 stable for 1 wood",
+"cannot build more than 1 stable during the same action",
+"Additionally or alternatively, you can take a “Bake Bread” action"
+],
+"mut": [
+"case 'sideJob': return (p.wood >= 1 && p.stablesLeft > 0 && stableCells(p).length > 0) || (p.grain > 0 && canBake(p));",
+"case 'sideJob': return false;"
+]
+},
+{
+"id": "R-lecciones-5-6",
+"claims": [
+"The occupation cost is 1 food if this is your first or second occupation",
+"Lessons: Play 1 occupation. The occupation cost is 2 food"
+],
+"mut": [
+"kind === 'two-cheap' ? (p.occCount < 2 ? 1 : 2)",
+"kind === 'two-cheap' ? (p.occCount < 1 ? 1 : 2)"
+]
+},
+{
+"id": "R-ocupacion-unica",
+"claims": [
+"it must be and remain your only occupation",
+"you may not have played any other occupation",
+"you may not play any occupations after this"
+],
+"why": "Village Idiot (B176): oracle 3 / 28"
+},
+{
+"id": "R-ocupacion-boca-abajo",
+"claims": [
+"turn them face down",
+"When you do, you receive the goods promised"
+],
+"why": "cartas: oracle 13/21/28"
+},
+{
+"id": "R-mesa-puntos-mas-comida",
+"claims": [
+"basically anything but food",
+"the player with the most points wins",
+"The player with the most points wins",
+"player whose farm is worth the most points wins"
+],
+"mut": [
+"R.tiebreak = p.wood + p.clay + p.reed + p.stone;",
+"R.tiebreak = 0;"
+]
+},
+{
+"id": "R-reparto-cosecha-comida",
+"claims": [
+"After you fed your family, your animals breed",
+"forbidden to turn the parent animals or the newborn into food"
+],
+"mut": [
+"f.step = 1; f.pi = 0; return;",
+"f.step = 1; f.pi = 0; for (let k = s.np - 1; k >= 0; k--) push(s, { t: 'breed', pid: (s.start + k) % s.np }); return;"
+]
+},
+{
+"id": "R-mover-animales",
+"claims": [
+"only things on your farm that you can move around",
+"animals are the only things"
+],
+"why": "reasignación libre de animales: oracle9 (assign exhaustivo)"
+},
+{
+"id": "R-rondas-inicio-comida",
+"claims": [
+"At the start of these rounds, you get the food",
+"At the start of these round",
+"you will now get those goods",
+"draw a card from the top of the pile of action space cards"
+],
+"mut": [
+"for (const k in q.acc) q.goods[k] = (q.goods[k] || 0) + q.acc[k];",
+"for (const k in q.acc) q.goods[k] = (q.goods[k] || 0) + 0;"
+]
+},
+{
+"id": "R-cualquier-orden-y-luego",
+"claims": [
+"can be taken in any order",
+"require you take the actions in order",
+"you must take the first action; only then",
+"you can only build an improvement after you renovate"
+],
+"why": "orden «y/o» / «y después»: oracle10 (espacios con decisiones) ; mutante pendiente"
+},
+{
+"id": "R-al-menos-una-accion",
+"claims": [
+"cannot use an action space without taking at least one"
+],
+"mut": [
+"case 'farmland': return plowCells(p).length > 0;",
+"case 'farmland': return true;"
+]
+},
+{
+"id": "R-construir-varias",
+"claims": [
+"build as many rooms as you can afford",
+"fence as many pastures as you can afford",
+"do not build stables all at once",
+"If there is no legal space for a room"
+],
+"mut": [
+"roomCosts(p).length > 0 && roomCells(p).length > 0",
+"roomCosts(p).length > 0"
+]
+},
+{
+"id": "R-crecer-hogar-mueve",
+"claims": [
+"place a person from your supply next to the person",
+"place the new person in its own room",
+"From next round, you will have an additional turn",
+"immediately moves into that room",
+"You could not take a “Family Growth with Room Only”"
+],
+"mut": [
+"p.people++; p.placed++; p.homePeople++;",
+"p.people++; p.homePeople++;"
+]
+},
+{
+"id": "R-renovar-pasos",
+"claims": [
+"turn your wooden house into a valuable clay house",
+"renovate your house again",
+"you must turn the room tiles to the other side",
+"These stone rooms replace clay rooms",
+"renovated twice"
+],
+"mut": [
+"case 'houseRedev': return canRenovate(p);",
+"case 'houseRedev': return false;"
+]
+},
+{
+"id": "R-semillas-reparto",
+"claims": [
+"You can sow it in a field",
+"sow it in a field or turn it into food",
+"how to use the grain in your supply",
+"Grain Utilization"
+],
+"mut": [
+"case 'grainUtil': return (p.grain > 0 && sowable(p)) || (p.grain > 0 && canBake(p)) || (sowFields(p).length > 0 && (p.grain > 0 || p.veg > 0));",
+"case 'grainUtil': return false;"
+]
+},
+{
+"id": "R-hornear-al-construir",
+"claims": [
+"you immediately get a “Bake Bread” action",
+"you build one of these ovens"
+],
+"mut": [
+"bake: { slots: 1, rate: 5 }, grp: 'clayoven', bakeNow: true }",
+"bake: { slots: 1, rate: 5 }, grp: 'clayoven' }"
+]
+},
+{
+"id": "R-sembrar-escoger",
+"claims": [
+"When you sow, you can choose from all the crops",
+"If you have crops in your supply and unplanted fields",
+"Sow” action on the appropriate action space"
+],
+"mut": [
+"case 'cultivation': return plowCells(p).length > 0 || (sowFields(p).length > 0 && (p.grain > 0 || p.veg > 0));",
+"case 'cultivation': return plowCells(p).length > 0;"
+]
+},
+{
+"id": "R-mejora-o-menor",
+"claims": [
+"you can choose whether you build a major improvement or play a minor one",
+"can also play a minor improvement when taking the starting player token",
+"building a major improvement is just a bonus action",
+"designated space for building major improvements"
+],
+"mut": [
+"case 'majorImp': case 'improvement6': return improvementOptions(s, p, id === 'improvement6' ? s.round >= 5 : true).length > 0;",
+"case 'majorImp': case 'improvement6': return false;"
+]
+},
+{
+"id": "R-jugador-inicial-mantiene",
+"claims": [
+"starting player token remains with its current holder",
+"Randomly determine who gets the starting player token"
+],
+"mut": [
+"s.start = p.id; log(s, p.name + ' becomes starting player', p.id); break;",
+"log(s, p.name + ' becomes starting player', p.id); break;"
+]
+},
+{
+"id": "R-animales-solo-alojados",
+"claims": [
+"you must accommodate them on your farmyard board",
+"Otherwise your animals will wander off",
+"Most animals must be kept in pastures and stables",
+"Components in the same area"
+],
+"why": "alojamiento y desborde: oracle9 (cap) y oracle29 SUBDIV"
+},
+{
+"id": "R-puntos-bonus-cartas",
+"claims": [
+"bonus points",
+"bonus point",
+"Bonus points",
+"additional bonus points"
+],
+"why": "puntos de cartas: oracle 13/28"
+},
+{
+"id": "R-categorias-puntuacion",
+"claims": [
+"A detailed description of all the scoring categories",
+"A table on the side of the game board",
+"You can familiarize yourself",
+"Furthermore, you get points"
+],
+"why": "las categorías de puntuación están en R-puntos-*"
+},
+{
+"id": "R-ronda-cartas-fechas",
+"claims": [
+"Family growth becomes available in round 5, 6, or 7",
+"In round 5, 6, or 7, the “House Redevelopment”",
+"In round 12 or 13, the “Urgent Wish",
+"comes into play between rounds 1 and 4",
+"Pig Market” in round 8 or 9",
+"Cattle Market” in round 10 or 11",
+"a second renovation space comes into play",
+"Vegetables become available in round",
+"Traveling Players” accumulation space is only available in the 4-player"
+],
+"mut": [
+"STAGES.forEach(st => { const a = shuffle(s, st.slice()); a.forEach(c => order.push(c)); });",
+"STAGES.slice(0, 5).forEach(st => { const a = shuffle(s, st.slice()); a.forEach(c => order.push(c)); });"
+]
+},
+{
+"id": "R-cartas-texto-ejemplo",
+"claims": [
+"When you play this card",
+"You immediately get every 3 sheep",
+"prerequisite",
+"Prerequisites only demand",
+"you can find the building cost",
+"pay the depicted amounts of building resources",
+"must pay the depicted",
+"complete rounds left to play",
+"pass it to the player on your left",
+"challenges the players to build the house",
+"Each time you renovate, you can also build a stable",
+"field phase of each harvest, if you have at least",
+"Minor improvements and occupations are kept in hand",
+"immediately get 2 grain, 3 clay",
+"1-/2 -/3 -/4 -player game",
+"you can also play a minor improvement",
+"The “Lessons” action spaces allow you to play exactly one occupation",
+"exchange 1 grain for 1 vegetable",
+"in front of you",
+"provide you get 1 food",
+"this card provides",
+"building cost",
+"only a few things",
+"Village Idiot",
+"8 minor improvements to choose from",
+"Return all of your occupations in hand",
+"room for 1 person",
+"provided you have room in your house"
+],
+"why": "texto/ejemplos de cartas: los verifican oracle13 (148 cartas), oracle21 y oracle28 (efecto de cada carta contra su texto); este oráculo solo traza las reglas del reglamento"
+},
+{
+"id": "R-estructura-turno",
+"claims": [
+"work phase is when you place your people",
+"Each round starts with some preparations",
+"Renovation action spaces provide the exact same actions every single round",
+"Accumulation spaces accumulate goods",
+"some players may have more people than others",
+"In the work phase, you try to accomplish",
+"As mentioned before, there are three areas",
+"In a single action, you can build",
+"Unlike crops",
+"Animal breeding can play a major role",
+"You can get animals on accumulation spaces",
+"The “Build Fences” action allows you",
+"Redevelopment” action space also improves",
+"If you build a new room after taking",
+"additional people increase the number of actions",
+"Crops can provide a lot more food",
+"If you have an improvement with the animals",
+"How much food each good is worth",
+"All cards that allow you to turn",
+"At the start of the game, you have a wooden house",
+"Towards the end of the game",
+"You must plow fields",
+"You can have grain fields",
+"in the 4-player game",
+"you try to",
+"Once built, fences may not",
+"You will not need",
+"Place them somewhere",
+"1 food on each of the next five",
+"action spaces provide the exact same",
+"1 Renovation and afterward",
+"may not be would make thematic",
+"as the game progresses"
+],
+"why": "frases de descripción general que repiten reglas ya trazadas en otros átomos (introducción/resumen) o encabezados con ruido de OCR"
+}
+]

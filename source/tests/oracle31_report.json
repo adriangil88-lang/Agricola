@@ -1,0 +1,655 @@
+{
+ "frases": 620,
+ "clases": {
+  "atomo": 343,
+  "ignorada": 277,
+  "sinclasificar": 0
+ },
+ "rep": [
+  {
+   "id": "R-14rondas",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-cosechas",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-comida-inicial",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-solo-comida",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-solo-bosque",
+   "estado": "vigilada",
+   "por": "oracle4.js"
+  },
+  {
+   "id": "R-solo-adulto",
+   "estado": "vigilada",
+   "por": "oracle4.js"
+  },
+  {
+   "id": "R-dos-personas-inicio",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-15-vallas",
+   "estado": "vigilada",
+   "por": "oracle11.js"
+  },
+  {
+   "id": "R-4-establos",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-cosecha-campo",
+   "estado": "vigilada",
+   "por": "oracle11.js"
+  },
+  {
+   "id": "R-alimentar-2",
+   "estado": "vigilada",
+   "por": "oracle4.js"
+  },
+  {
+   "id": "R-recien-nacido-1",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-mendigar",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-cria-1",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-cria-requiere-sitio",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-sembrar-3-2",
+   "estado": "vigilada",
+   "por": "oracle10.js"
+  },
+  {
+   "id": "R-habitacion-coste",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-establo-2-madera",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-valla-1-madera",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-renovar-coste",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-renovar-todo",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-puntos-campos",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-puntos-pastos",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-puntos-grano",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-puntos-hortaliza",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-puntos-oveja",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-puntos-cerdo",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-puntos-vaca",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-puntos-sin-usar",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-puntos-establo-vallado",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-puntos-habitaciones",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-puntos-personas",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-puntos-mejoras",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-desempate",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-acumula-toma-todo",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-acumula-sigue",
+   "estado": "vigilada",
+   "por": "oracle10.js"
+  },
+  {
+   "id": "R-bosque-3",
+   "estado": "vigilada",
+   "por": "oracle4.js"
+  },
+  {
+   "id": "R-jornalero",
+   "estado": "vigilada",
+   "por": "oracle10.js"
+  },
+  {
+   "id": "R-grano-1",
+   "estado": "vigilada",
+   "por": "oracle10.js"
+  },
+  {
+   "id": "R-hortaliza-1",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-lecciones-1p-2p",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-lecciones-3p",
+   "estado": "vigilada",
+   "por": "oracle4.js"
+  },
+  {
+   "id": "R-lecciones-4p",
+   "estado": "vigilada",
+   "por": "oracle4.js"
+  },
+  {
+   "id": "R-jugador-inicial",
+   "estado": "vigilada",
+   "por": "oracle10.js"
+  },
+  {
+   "id": "R-pozo",
+   "estado": "vigilada",
+   "por": "oracle4.js"
+  },
+  {
+   "id": "R-pozo-coste",
+   "estado": "vigilada",
+   "por": "oracle10.js"
+  },
+  {
+   "id": "R-fogon-coste",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-hogar-coste",
+   "estado": "vigilada",
+   "por": "oracle10.js"
+  },
+  {
+   "id": "R-hornear-fogon",
+   "estado": "vigilada",
+   "por": "oracle4.js"
+  },
+  {
+   "id": "R-horno-arcilla",
+   "estado": "vigilada",
+   "por": "oracle4.js"
+  },
+  {
+   "id": "R-horno-piedra",
+   "estado": "vigilada",
+   "por": "oracle4.js"
+  },
+  {
+   "id": "R-horno-y-hogar",
+   "estado": "vigilada",
+   "por": "oracle10.js"
+  },
+  {
+   "id": "R-artesania-vez",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-carpinteria-puntos",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-cesteria-puntos",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-cocinar-animal",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-cosecha-grano-1",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-final-ronda-14",
+   "estado": "vigilada",
+   "por": "oracle11.js"
+  },
+  {
+   "id": "R-fogon-a-hogar",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-una-persona-por-casilla",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-colocar-una",
+   "estado": "vigilada",
+   "por": "oracle11.js"
+  },
+  {
+   "id": "R-saltar-sin-gente",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-crecer-necesita-sitio",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-crecer-urgente",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-max-5-personas",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-habitacion-adyacente",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-establo-uno-por-casilla",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-establo-sobre-ficha",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-mascota",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-establo-suelto-1",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-pasto-2-por-casilla",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-establo-duplica",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-arar-adyacente",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-arar-vacio",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-pasto-primero-cualquier",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-pasto-adyacente",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-vallas-cercadas",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-subdividir",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-vallas-limite-15",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-reno-orden",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-un-pasto-un-tipo",
+   "estado": "sin-mutante",
+   "nota": "cubierto por oracle9 (alojamiento exhaustivo); mutante de assign() pendiente"
+  },
+  {
+   "id": "R-descartar-siempre",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-cocinar-directo",
+   "estado": "vigilada",
+   "por": "oracle30.js"
+  },
+  {
+   "id": "R-sembrar-opcional",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-campo-no-se-quita",
+   "estado": "sin-mutante",
+   "nota": "el motor no ofrece ninguna acción que quite campo/valla (ausencia de una acción: la vigilan oracle9 'no se pueden demoler' y la política de decisiones)"
+  },
+  {
+   "id": "R-cultivos-inaccesibles",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-semilla-ya-cosecha",
+   "estado": "sin-mutante",
+   "nota": "las semillas van directamente al almacén; comprobado por oracle30 B-semillas"
+  },
+  {
+   "id": "R-etapas-cartas",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-mano-7-7",
+   "estado": "sin-mutante",
+   "nota": "mano de 7+7: oracle18 P-hand7; el motor base sin cartas no la reparte (mutante en cards.js pendiente)"
+  },
+  {
+   "id": "R-cartas-solo-mano",
+   "estado": "sin-mutante",
+   "nota": "efecto de cartas: oracles 13/21/28"
+  },
+  {
+   "id": "R-solo-cartas-viajeras",
+   "estado": "sin-mutante",
+   "nota": "cartas viajeras: oracle 13/28 (cards.js)"
+  },
+  {
+   "id": "R-mejora-mayor-una",
+   "estado": "vigilada",
+   "por": "oracle.js"
+  },
+  {
+   "id": "R-turno-orden-horario",
+   "estado": "vigilada",
+   "por": "oracle11.js"
+  },
+  {
+   "id": "R-vuelta-casa",
+   "estado": "vigilada",
+   "por": "oracle11.js"
+  },
+  {
+   "id": "R-casillas-enlazadas",
+   "estado": "vigilada",
+   "por": "oracle11.js"
+  },
+  {
+   "id": "R-mercado-recursos-5",
+   "estado": "vigilada",
+   "por": "oracle10.js"
+  },
+  {
+   "id": "R-ribera-caña",
+   "estado": "vigilada",
+   "por": "oracle10.js"
+  },
+  {
+   "id": "R-casillas-5-6",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-pozo-doble",
+   "estado": "vigilada",
+   "por": "oracle4.js"
+  },
+  {
+   "id": "R-pila-mayores",
+   "estado": "vigilada",
+   "por": "oracle.js"
+  },
+  {
+   "id": "R-copias-mayores",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-comida-5-6",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-habitacion-5-6",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-comprar-grano",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-animal-a-elegir",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-trabajo-extra",
+   "estado": "vigilada",
+   "por": "audit12.js"
+  },
+  {
+   "id": "R-lecciones-5-6",
+   "estado": "vigilada",
+   "por": "oracle4.js"
+  },
+  {
+   "id": "R-ocupacion-unica",
+   "estado": "sin-mutante",
+   "nota": "Village Idiot (B176): oracle 3 / 28"
+  },
+  {
+   "id": "R-ocupacion-boca-abajo",
+   "estado": "sin-mutante",
+   "nota": "cartas: oracle 13/21/28"
+  },
+  {
+   "id": "R-mesa-puntos-mas-comida",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-reparto-cosecha-comida",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-mover-animales",
+   "estado": "sin-mutante",
+   "nota": "reasignación libre de animales: oracle9 (assign exhaustivo)"
+  },
+  {
+   "id": "R-rondas-inicio-comida",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-cualquier-orden-y-luego",
+   "estado": "sin-mutante",
+   "nota": "orden «y/o» / «y después»: oracle10 (espacios con decisiones) ; mutante pendiente"
+  },
+  {
+   "id": "R-al-menos-una-accion",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-construir-varias",
+   "estado": "vigilada",
+   "por": "oracle9.js"
+  },
+  {
+   "id": "R-crecer-hogar-mueve",
+   "estado": "vigilada",
+   "por": "oracle11.js"
+  },
+  {
+   "id": "R-renovar-pasos",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-semillas-reparto",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-hornear-al-construir",
+   "estado": "vigilada",
+   "por": "oracle29.js"
+  },
+  {
+   "id": "R-sembrar-escoger",
+   "estado": "vigilada",
+   "por": "oracle3.js"
+  },
+  {
+   "id": "R-mejora-o-menor",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-jugador-inicial-mantiene",
+   "estado": "vigilada",
+   "por": "oracle10.js"
+  },
+  {
+   "id": "R-animales-solo-alojados",
+   "estado": "sin-mutante",
+   "nota": "alojamiento y desborde: oracle9 (cap) y oracle29 SUBDIV"
+  },
+  {
+   "id": "R-puntos-bonus-cartas",
+   "estado": "sin-mutante",
+   "nota": "puntos de cartas: oracle 13/28"
+  },
+  {
+   "id": "R-categorias-puntuacion",
+   "estado": "sin-mutante",
+   "nota": "las categorías de puntuación están en R-puntos-*"
+  },
+  {
+   "id": "R-ronda-cartas-fechas",
+   "estado": "vigilada",
+   "por": "oracle31_probes.js"
+  },
+  {
+   "id": "R-cartas-texto-ejemplo",
+   "estado": "sin-mutante",
+   "nota": "texto/ejemplos de cartas: los verifican oracle13 (148 cartas), oracle21 y oracle28 (efecto de cada carta contra su texto); este oráculo solo traza las reglas del reglamento"
+  },
+  {
+   "id": "R-estructura-turno",
+   "estado": "sin-mutante",
+   "nota": "frases de descripción general que repiten reglas ya trazadas en otros átomos (introducción/resumen) o encabezados con ruido de OCR"
+  }
+ ]
+}

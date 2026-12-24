@@ -1,0 +1,137 @@
+[
+[
+"sembrar grano 3→2",
+"p.fields[fl] = { crop: 'grain', n: 3 }",
+"p.fields[fl] = { crop: 'grain', n: 2 }"
+],
+[
+"sembrar hortaliza 2→3",
+"p.fields[fl] = { crop: 'veg', n: 2 }",
+"p.fields[fl] = { crop: 'veg', n: 3 }"
+],
+[
+"necesidad adulto 2→3",
+"const adult = s.np === 1 ? 3 : 2",
+"const adult = s.np === 1 ? 3 : 3"
+],
+[
+"recién nacido 1→2",
+"+ p.newborn * 1;",
+"+ p.newborn * 2;"
+],
+[
+"cosecha no resta del campo",
+"fd.n -= take;",
+"fd.n -= 0;"
+],
+[
+"Jornalero +2→+3",
+"case 'dayLaborer': p.food += 2;",
+"case 'dayLaborer': p.food += 3;"
+],
+[
+"Semillas de grano +1→+2",
+"case 'grainSeeds': p.grain += 1;",
+"case 'grainSeeds': p.grain += 2;"
+],
+[
+"Semillas de hortaliza +1→+2",
+"case 'vegSeeds': p.veg += 1;",
+"case 'vegSeeds': p.veg += 2;"
+],
+[
+"Ribera sin caña",
+"if (id === 'riverbank') p.reed++;",
+""
+],
+[
+"cría sin comprobar cabida",
+"if (canHold(s, p, t)) { p.animals[a]++;",
+"if (true) { p.animals[a]++;"
+],
+[
+"mendigar no vacía la comida",
+"p.begging += miss; p.food = 0; log(s, p.name + ' begs for ' + miss + ' food', p.id); s.stack.pop();\n  };",
+"p.begging += miss; log(s, p.name + ' begs for ' + miss + ' food', p.id); s.stack.pop();\n  };"
+],
+[
+"habitación 5→4",
+"const base = { [m]: 5, reed: 2 };",
+"const base = { [m]: 4, reed: 2 };"
+],
+[
+"habitación caña 2→1",
+"const base = { [m]: 5, reed: 2 };",
+"const base = { [m]: 5, reed: 1 };"
+],
+[
+"establo 2→1 madera",
+"M(s, p, 'stableCost', { wood: 2 })",
+"M(s, p, 'stableCost', { wood: 1 })"
+],
+[
+"Carpintería 2→3 comida",
+"craft: { res: 'wood', food: 2 }, bonus: { res: 'wood', t: [3, 5, 7] }, grp: 'joinery' }",
+"craft: { res: 'wood', food: 3 }, bonus: { res: 'wood', t: [3, 5, 7] }, grp: 'joinery' }"
+],
+[
+"Cestería 3→2 comida",
+"craft: { res: 'reed', food: 3 }, bonus: { res: 'reed', t: [2, 4, 5] }, grp: 'basket' }",
+"craft: { res: 'reed', food: 2 }, bonus: { res: 'reed', t: [2, 4, 5] }, grp: 'basket' }"
+],
+[
+"Pozo cuesta 3→2 piedra",
+"well1: { name: 'Well', cost: { wood: 1, stone: 3 }",
+"well1: { name: 'Well', cost: { wood: 1, stone: 2 }"
+],
+[
+"Pozo 5 rondas→4",
+"r <= 14 && n < 5",
+"r <= 14 && n < 4"
+],
+[
+"Horno de arcilla 5→4",
+"bake: { slots: 1, rate: 5 }",
+"bake: { slots: 1, rate: 4 }"
+],
+[
+"Horno de piedra 4→3",
+"bake: { slots: 2, rate: 4 }",
+"bake: { slots: 2, rate: 3 }"
+],
+[
+"dos Hornos de piedra 5→4",
+"stoneOvens >= 2 ? 5 :",
+"stoneOvens >= 2 ? 4 :"
+],
+[
+"Hogar de cocina 3→2 (hornear)",
+"bake: { rate: 3 }",
+"bake: { rate: 2 }"
+],
+[
+"acumulación no suma",
+"for (const k in q.acc) q.goods[k] = (q.goods[k] || 0) + q.acc[k];",
+"for (const k in q.acc) q.goods[k] = (q.goods[k] || 0) + 0;"
+],
+[
+"acumulación Bosque 3→2",
+"acc: { wood: np === 1 ? 2 : 3 }",
+"acc: { wood: np === 1 ? 2 : 2 }"
+],
+[
+"Fogón hortaliza 2→1",
+"fire1: { name: 'Fireplace', cost: { clay: 2 }, pts: 1, cook: { veg: 2,",
+"fire1: { name: 'Fireplace', cost: { clay: 2 }, pts: 1, cook: { veg: 1,"
+],
+[
+"Hogar vaca 4→3",
+"hearth1: { name: 'Cooking Hearth', cost: { clay: 4 }, pts: 1, cook: { veg: 3, sheep: 2, boar: 3, cattle: 4 }",
+"hearth1: { name: 'Cooking Hearth', cost: { clay: 4 }, pts: 1, cook: { veg: 3, sheep: 2, boar: 3, cattle: 3 }"
+],
+[
+"Fogón vaca 3→2",
+"fire2: { name: 'Fireplace', cost: { clay: 3 }, pts: 1, cook: { veg: 2, sheep: 2, boar: 2, cattle: 3 }",
+"fire2: { name: 'Fireplace', cost: { clay: 3 }, pts: 1, cook: { veg: 2, sheep: 2, boar: 2, cattle: 2 }"
+]
+]

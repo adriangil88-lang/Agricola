@@ -1,0 +1,11 @@
+const E=require('../src/engine.js');
+const s=E.newGame({players:[{name:'a'},{name:'b'}],seed:3});E.run(s);
+const p=s.players[s.pending.pid];
+p.cells[0]=2;p.fields[0]={crop:'grain',n:0};delete p.fields[0]; p.fields[0]={crop:'grain',n:0}; p.fields[0]=undefined;delete p.fields[0];
+p.grain=2;p.veg=1;
+s.spaces.grainUtil.revealed=true;const o={id:'x',space:'grainUtil'};s.pending.options.push(o);
+console.log('grainUtil offered with grain+empty field:',!!o);
+E.choose(s,s.pending.options.indexOf(o));
+console.log(s.pending.kind, s.pending.options.map(x=>x.id).join('|'));
+E.choose(s,s.pending.options.findIndex(x=>x.id==='grain@0'));
+console.log('after sow:',p.fields[0].n,'grain left',p.grain, s.pending&&s.pending.kind);
